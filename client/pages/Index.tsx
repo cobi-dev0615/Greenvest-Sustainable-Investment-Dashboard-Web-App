@@ -197,10 +197,12 @@ export default function Index() {
               </Button>
 
               {/* Quick action buttons */}
-              <Button variant="outline" size="sm" className="hidden md:flex">
-                <Plus className="w-4 h-4 mr-2" />
-                Invest
-              </Button>
+              <Link to="/invest">
+                <Button variant="outline" size="sm" className="hidden md:flex">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Invest
+                </Button>
+              </Link>
 
               <Button variant="ghost" size="sm" className="relative">
                 <Bell className="w-4 h-4" />
