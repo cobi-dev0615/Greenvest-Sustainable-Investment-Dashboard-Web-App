@@ -166,12 +166,16 @@ export default function Index() {
               <Logo size="md" />
               
               <nav className="hidden md:flex space-x-6">
-                <Button variant="ghost" className="text-sm font-medium h-8 px-3">
-                  Portfolio
-                </Button>
-                <Button variant="ghost" className="text-sm font-medium h-8 px-3">
-                  Markets
-                </Button>
+                <Link to="/portfolio">
+                  <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                    Portfolio
+                  </Button>
+                </Link>
+                <Link to="/invest">
+                  <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                    Markets
+                  </Button>
+                </Link>
                 <Button variant="ghost" className="text-sm font-medium h-8 px-3">
                   Impact
                 </Button>
