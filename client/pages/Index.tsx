@@ -181,32 +181,40 @@ export default function Index() {
             </div>
             
             {/* Search and User Actions */}
-            <div className="flex items-center space-x-4">
-              <div className="relative hidden md:block">
+            <div className="flex items-center space-x-3">
+              <div className="relative hidden lg:block">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400" />
-                <input 
-                  type="text" 
-                  placeholder="Search assets..." 
-                  className="pl-10 pr-4 py-2 w-72 rounded-lg border border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm"
+                <input
+                  type="text"
+                  placeholder="Search assets, companies, ESG funds..."
+                  className="pl-10 pr-4 py-2.5 w-80 rounded-lg border border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm transition-all duration-200"
                 />
               </div>
-              
+
+              {/* Mobile search button */}
+              <Button variant="ghost" size="sm" className="lg:hidden">
+                <Search className="w-4 h-4" />
+              </Button>
+
+              {/* Quick action buttons */}
+              <Button variant="outline" size="sm" className="hidden md:flex">
+                <Plus className="w-4 h-4 mr-2" />
+                Invest
+              </Button>
+
               <Button variant="ghost" size="sm" className="relative">
                 <Bell className="w-4 h-4" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full"></span>
+                <span className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               </Button>
-              
-              <Button variant="ghost" size="sm">
-                <Settings className="w-4 h-4" />
-              </Button>
-              
-              <div className="flex items-center space-x-3 pl-3 border-l border-neutral-200 dark:border-neutral-600">
-                <Avatar className="w-8 h-8">
-                  <AvatarImage src="/api/placeholder/32/32" />
-                  <AvatarFallback className="text-xs">JD</AvatarFallback>
-                </Avatar>
-                <ChevronDown className="w-4 h-4 text-neutral-500" />
-              </div>
+
+              {/* Theme Switcher */}
+              <ThemeSwitcher />
+
+              {/* Divider */}
+              <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-600"></div>
+
+              {/* Enhanced User Profile */}
+              <UserProfile />
             </div>
           </div>
         </div>
