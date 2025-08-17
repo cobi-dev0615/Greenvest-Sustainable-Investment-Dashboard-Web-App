@@ -542,14 +542,18 @@ export default function Index() {
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
-                  <Button variant="gradient" size="lg" className="w-full justify-start">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Invest in Green Assets
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start hover:bg-green-50 dark:hover:bg-green-900/20">
-                    <BarChart3 className="w-4 h-4 mr-2" />
-                    View Analytics
-                  </Button>
+                  <Link to="/invest">
+                    <Button variant="gradient" size="lg" className="w-full justify-start">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Invest in Green Assets
+                    </Button>
+                  </Link>
+                  <Link to="/portfolio">
+                    <Button variant="outline" className="w-full justify-start hover:bg-green-50 dark:hover:bg-green-900/20">
+                      <BarChart3 className="w-4 h-4 mr-2" />
+                      View Portfolio
+                    </Button>
+                  </Link>
                   <Button variant="secondary" className="w-full justify-start">
                     <Download className="w-4 h-4 mr-2" />
                     Download Report
