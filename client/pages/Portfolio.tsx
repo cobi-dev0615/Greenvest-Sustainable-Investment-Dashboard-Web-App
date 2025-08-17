@@ -8,13 +8,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Logo } from "@/components/ui/logo";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { UserProfile } from "@/components/ui/user-profile";
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  Leaf, 
-  Award, 
-  Target, 
-  BarChart3, 
+import {
+  TrendingUp,
+  TrendingDown,
+  Leaf,
+  Award,
+  Target,
+  BarChart3,
   ArrowLeft,
   DollarSign,
   ArrowUpRight,
@@ -34,9 +34,12 @@ import {
   TrendingUp as Growth,
   AlertTriangle,
   CheckCircle,
-  Info
+  Info,
 } from "lucide-react";
-import { marketDataService, type PortfolioHolding } from "@/services/marketData";
+import {
+  marketDataService,
+  type PortfolioHolding,
+} from "@/services/marketData";
 
 export default function Portfolio() {
   const [holdings, setHoldings] = useState<PortfolioHolding[]>([]);
@@ -48,7 +51,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     loadPortfolioData();
-    
+
     // Update portfolio data every 10 seconds
     const interval = setInterval(() => {
       loadPortfolioData();
@@ -62,13 +65,22 @@ export default function Portfolio() {
       setLoading(true);
       const portfolioHoldings = await marketDataService.getPortfolioHoldings();
       setHoldings(portfolioHoldings);
-      
+
       // Calculate totals
-      const totalVal = portfolioHoldings.reduce((sum, holding) => sum + holding.totalValue, 0);
-      const totalGL = portfolioHoldings.reduce((sum, holding) => sum + holding.gainLoss, 0);
-      const totalCost = portfolioHoldings.reduce((sum, holding) => sum + (holding.shares * holding.avgCost), 0);
+      const totalVal = portfolioHoldings.reduce(
+        (sum, holding) => sum + holding.totalValue,
+        0,
+      );
+      const totalGL = portfolioHoldings.reduce(
+        (sum, holding) => sum + holding.gainLoss,
+        0,
+      );
+      const totalCost = portfolioHoldings.reduce(
+        (sum, holding) => sum + holding.shares * holding.avgCost,
+        0,
+      );
       const totalGLPercent = totalCost > 0 ? (totalGL / totalCost) * 100 : 0;
-      
+
       setTotalValue(totalVal);
       setTotalGainLoss(totalGL);
       setTotalGainLossPercent(totalGLPercent);
@@ -93,18 +105,20 @@ export default function Portfolio() {
 
   const getAssetAllocation = () => {
     const sectors: { [key: string]: number } = {};
-    holdings.forEach(holding => {
+    holdings.forEach((holding) => {
       if (holding.tags.length > 0) {
         const sector = holding.tags[0];
         sectors[sector] = (sectors[sector] || 0) + holding.totalValue;
       }
     });
-    
-    return Object.entries(sectors).map(([sector, value]) => ({
-      sector,
-      value,
-      percentage: (value / totalValue) * 100
-    })).sort((a, b) => b.value - a.value);
+
+    return Object.entries(sectors)
+      .map(([sector, value]) => ({
+        sector,
+        value,
+        percentage: (value / totalValue) * 100,
+      }))
+      .sort((a, b) => b.value - a.value);
   };
 
   if (loading) {
@@ -112,8 +126,12 @@ export default function Portfolio() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-green-50 dark:from-neutral-900 dark:to-green-900">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <h2 className="text-xl font-semibold text-neutral-700 dark:text-neutral-300">Loading Portfolio...</h2>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">Calculating your sustainable investments</p>
+          <h2 className="text-xl font-semibold text-neutral-700 dark:text-neutral-300">
+            Loading Portfolio...
+          </h2>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
+            Calculating your sustainable investments
+          </p>
         </div>
       </div>
     );
@@ -128,14 +146,17 @@ export default function Portfolio() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-6">
-              <Link to="/" className="flex items-center space-x-2 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300">
+              <Link
+                to="/"
+                className="flex items-center space-x-2 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300"
+              >
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-medium">Back to Dashboard</span>
               </Link>
               <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-600"></div>
               <Logo size="md" />
             </div>
-            
+
             <div className="flex items-center space-x-4">
               <ThemeSwitcher />
               <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-600"></div>
@@ -154,7 +175,8 @@ export default function Portfolio() {
                 Portfolio Overview
               </h1>
               <p className="text-neutral-600 dark:text-neutral-400">
-                Track your sustainable investments and their environmental impact
+                Track your sustainable investments and their environmental
+                impact
               </p>
             </div>
             <div className="flex items-center space-x-3">
@@ -181,17 +203,23 @@ export default function Portfolio() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Portfolio Value</p>
+                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                      Total Portfolio Value
+                    </p>
                     <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                       ${totalValue.toLocaleString()}
                     </p>
-                    <div className={`flex items-center mt-2 ${getPerformanceColor(totalGainLossPercent)}`}>
+                    <div
+                      className={`flex items-center mt-2 ${getPerformanceColor(totalGainLossPercent)}`}
+                    >
                       {getPerformanceIcon(totalGainLossPercent)}
                       <span className="text-sm font-medium ml-1">
-                        {totalGainLossPercent >= 0 ? '+' : ''}{totalGainLossPercent.toFixed(2)}%
+                        {totalGainLossPercent >= 0 ? "+" : ""}
+                        {totalGainLossPercent.toFixed(2)}%
                       </span>
                       <span className="text-xs ml-2">
-                        ({totalGainLoss >= 0 ? '+' : ''}${totalGainLoss.toLocaleString()})
+                        ({totalGainLoss >= 0 ? "+" : ""}$
+                        {totalGainLoss.toLocaleString()})
                       </span>
                     </div>
                   </div>
@@ -206,13 +234,17 @@ export default function Portfolio() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Holdings</p>
+                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                      Holdings
+                    </p>
                     <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                       {holdings.length}
                     </p>
                     <div className="flex items-center mt-2">
                       <CheckCircle className="w-4 h-4 text-green-500 mr-1" />
-                      <span className="text-sm text-green-600 font-medium">All ESG certified</span>
+                      <span className="text-sm text-green-600 font-medium">
+                        All ESG certified
+                      </span>
                     </div>
                   </div>
                   <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
@@ -226,13 +258,20 @@ export default function Portfolio() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Avg ESG Score</p>
+                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                      Avg ESG Score
+                    </p>
                     <p className="text-2xl font-bold text-neutral-900 dark:text-white">
-                      {Math.round(holdings.reduce((acc, h) => acc + h.esgScore, 0) / holdings.length)}
+                      {Math.round(
+                        holdings.reduce((acc, h) => acc + h.esgScore, 0) /
+                          holdings.length,
+                      )}
                     </p>
                     <div className="flex items-center mt-2">
                       <Leaf className="w-4 h-4 text-emerald-500 mr-1" />
-                      <span className="text-sm text-emerald-600 font-medium">Excellent impact</span>
+                      <span className="text-sm text-emerald-600 font-medium">
+                        Excellent impact
+                      </span>
                     </div>
                   </div>
                   <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
@@ -246,13 +285,20 @@ export default function Portfolio() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Today's Change</p>
-                    <p className={`text-2xl font-bold ${getPerformanceColor(totalGainLossPercent)}`}>
-                      {totalGainLossPercent >= 0 ? '+' : ''}{totalGainLossPercent.toFixed(2)}%
+                    <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                      Today's Change
+                    </p>
+                    <p
+                      className={`text-2xl font-bold ${getPerformanceColor(totalGainLossPercent)}`}
+                    >
+                      {totalGainLossPercent >= 0 ? "+" : ""}
+                      {totalGainLossPercent.toFixed(2)}%
                     </p>
                     <div className="flex items-center mt-2">
                       {getPerformanceIcon(totalGainLossPercent)}
-                      <span className={`text-sm font-medium ml-1 ${getPerformanceColor(totalGainLoss)}`}>
+                      <span
+                        className={`text-sm font-medium ml-1 ${getPerformanceColor(totalGainLoss)}`}
+                      >
                         ${Math.abs(totalGainLoss).toLocaleString()}
                       </span>
                     </div>
@@ -273,9 +319,14 @@ export default function Portfolio() {
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-semibold">Holdings</CardTitle>
+                  <CardTitle className="text-lg font-semibold">
+                    Holdings
+                  </CardTitle>
                   <div className="flex items-center space-x-2">
-                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                    <Badge
+                      variant="outline"
+                      className="text-xs bg-green-50 text-green-700 border-green-200"
+                    >
                       Live prices
                     </Badge>
                   </div>
@@ -308,7 +359,10 @@ export default function Portfolio() {
                     </thead>
                     <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700">
                       {holdings.map((holding) => (
-                        <tr key={holding.symbol} className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors">
+                        <tr
+                          key={holding.symbol}
+                          className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors"
+                        >
                           <td className="px-6 py-4">
                             <div className="flex items-center space-x-3">
                               <div className="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center">
@@ -324,11 +378,17 @@ export default function Portfolio() {
                                   {holding.symbol}
                                 </p>
                                 <div className="flex space-x-1 mt-1">
-                                  {holding.tags.slice(0, 2).map((tag, index) => (
-                                    <Badge key={index} variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                                      {tag}
-                                    </Badge>
-                                  ))}
+                                  {holding.tags
+                                    .slice(0, 2)
+                                    .map((tag, index) => (
+                                      <Badge
+                                        key={index}
+                                        variant="outline"
+                                        className="text-xs bg-green-50 text-green-700 border-green-200"
+                                      >
+                                        {tag}
+                                      </Badge>
+                                    ))}
                                 </div>
                               </div>
                             </div>
@@ -354,15 +414,19 @@ export default function Portfolio() {
                             </p>
                           </td>
                           <td className="px-6 py-4">
-                            <div className={`${getPerformanceColor(holding.gainLossPercent)}`}>
+                            <div
+                              className={`${getPerformanceColor(holding.gainLossPercent)}`}
+                            >
                               <div className="flex items-center">
                                 {getPerformanceIcon(holding.gainLossPercent)}
                                 <div className="ml-1">
                                   <p className="font-medium text-sm">
-                                    {holding.gainLossPercent >= 0 ? '+' : ''}{holding.gainLossPercent.toFixed(2)}%
+                                    {holding.gainLossPercent >= 0 ? "+" : ""}
+                                    {holding.gainLossPercent.toFixed(2)}%
                                   </p>
                                   <p className="text-xs">
-                                    {holding.gainLoss >= 0 ? '+' : ''}${holding.gainLoss.toFixed(2)}
+                                    {holding.gainLoss >= 0 ? "+" : ""}$
+                                    {holding.gainLoss.toFixed(2)}
                                   </p>
                                 </div>
                               </div>
@@ -395,7 +459,9 @@ export default function Portfolio() {
             {/* Asset Allocation */}
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
-                <CardTitle className="text-lg font-semibold">Asset Allocation</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  Asset Allocation
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-4">
@@ -422,30 +488,49 @@ export default function Portfolio() {
             {/* Performance Summary */}
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
-                <CardTitle className="text-lg font-semibold">Performance</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  Performance
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-neutral-600 dark:text-neutral-400">Total Return</span>
-                    <span className={`font-semibold ${getPerformanceColor(totalGainLossPercent)}`}>
-                      {totalGainLossPercent >= 0 ? '+' : ''}{totalGainLossPercent.toFixed(2)}%
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                      Total Return
+                    </span>
+                    <span
+                      className={`font-semibold ${getPerformanceColor(totalGainLossPercent)}`}
+                    >
+                      {totalGainLossPercent >= 0 ? "+" : ""}
+                      {totalGainLossPercent.toFixed(2)}%
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-neutral-600 dark:text-neutral-400">Best Performer</span>
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                      Best Performer
+                    </span>
                     <span className="font-semibold text-green-600">
-                      {holdings.length > 0 ? holdings.reduce((best, current) => 
-                        current.gainLossPercent > best.gainLossPercent ? current : best
-                      ).symbol : 'N/A'}
+                      {holdings.length > 0
+                        ? holdings.reduce((best, current) =>
+                            current.gainLossPercent > best.gainLossPercent
+                              ? current
+                              : best,
+                          ).symbol
+                        : "N/A"}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-neutral-600 dark:text-neutral-400">Worst Performer</span>
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                      Worst Performer
+                    </span>
                     <span className="font-semibold text-red-600">
-                      {holdings.length > 0 ? holdings.reduce((worst, current) => 
-                        current.gainLossPercent < worst.gainLossPercent ? current : worst
-                      ).symbol : 'N/A'}
+                      {holdings.length > 0
+                        ? holdings.reduce((worst, current) =>
+                            current.gainLossPercent < worst.gainLossPercent
+                              ? current
+                              : worst,
+                          ).symbol
+                        : "N/A"}
                     </span>
                   </div>
                 </div>
@@ -455,7 +540,9 @@ export default function Portfolio() {
             {/* Quick Actions */}
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
-                <CardTitle className="text-lg font-semibold">Quick Actions</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  Quick Actions
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
@@ -473,7 +560,10 @@ export default function Portfolio() {
                     <Download className="w-4 h-4 mr-2" />
                     Export Portfolio Report
                   </Button>
-                  <Button variant="ghost" className="w-full justify-start text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-900/20">
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-900/20"
+                  >
                     <Target className="w-4 h-4 mr-2" />
                     Rebalance Portfolio
                   </Button>

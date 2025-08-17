@@ -9,19 +9,25 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-green-600 text-white hover:bg-green-700 shadow-sm hover:shadow-md active:shadow-sm",
+        default:
+          "bg-green-600 text-white hover:bg-green-700 shadow-sm hover:shadow-md active:shadow-sm",
         destructive:
           "bg-red-600 text-white hover:bg-red-700 shadow-sm hover:shadow-md active:shadow-sm",
         outline:
           "border border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-700 shadow-sm hover:shadow-md hover:border-green-300 dark:hover:border-green-600",
         secondary:
           "bg-neutral-100 dark:bg-neutral-700 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-200 dark:hover:bg-neutral-600 shadow-sm hover:shadow-md",
-        ghost: "hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 rounded-md",
+        ghost:
+          "hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 rounded-md",
         link: "text-green-600 underline-offset-4 hover:underline hover:text-green-700 p-0 h-auto",
-        success: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md active:shadow-sm",
-        warning: "bg-amber-600 text-white hover:bg-amber-700 shadow-sm hover:shadow-md active:shadow-sm",
-        gradient: "bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:from-green-700 hover:to-emerald-700 shadow-sm hover:shadow-md active:shadow-sm",
-        professional: "bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 shadow-sm hover:shadow-md",
+        success:
+          "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md active:shadow-sm",
+        warning:
+          "bg-amber-600 text-white hover:bg-amber-700 shadow-sm hover:shadow-md active:shadow-sm",
+        gradient:
+          "bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:from-green-700 hover:to-emerald-700 shadow-sm hover:shadow-md active:shadow-sm",
+        professional:
+          "bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 shadow-sm hover:shadow-md",
       },
       size: {
         default: "h-10 px-4 py-2",

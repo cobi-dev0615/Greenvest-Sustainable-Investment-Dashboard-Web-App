@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -10,18 +10,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { 
-  User, 
-  Settings, 
-  CreditCard, 
-  Shield, 
-  HelpCircle, 
-  LogOut, 
+import {
+  User,
+  Settings,
+  CreditCard,
+  Shield,
+  HelpCircle,
+  LogOut,
   ChevronDown,
   Star,
   TrendingUp,
   Award,
-  Bell
+  Bell,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -40,23 +40,26 @@ export function UserProfile({ className }: UserProfileProps) {
     tier: "Premium",
     impactScore: 87,
     totalInvested: 127650,
-    achievements: 3
+    achievements: 3,
   };
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className={cn(
             "flex items-center space-x-3 h-auto p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-all duration-200",
-            className
+            className,
           )}
         >
           <Avatar className="w-8 h-8">
             <AvatarImage src={user.avatar} alt={user.name} />
             <AvatarFallback className="text-xs font-semibold bg-green-100 text-green-700">
-              {user.name.split(' ').map(n => n[0]).join('')}
+              {user.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
             </AvatarFallback>
           </Avatar>
           <div className="hidden md:flex flex-col items-start">
@@ -67,25 +70,26 @@ export function UserProfile({ className }: UserProfileProps) {
               {user.tier} Member
             </span>
           </div>
-          <ChevronDown className={cn(
-            "w-4 h-4 text-neutral-500 transition-transform duration-200",
-            isOpen && "rotate-180"
-          )} />
+          <ChevronDown
+            className={cn(
+              "w-4 h-4 text-neutral-500 transition-transform duration-200",
+              isOpen && "rotate-180",
+            )}
+          />
         </Button>
       </DropdownMenuTrigger>
-      
-      <DropdownMenuContent 
-        align="end" 
-        className="w-80 p-2"
-        sideOffset={8}
-      >
+
+      <DropdownMenuContent align="end" className="w-80 p-2" sideOffset={8}>
         {/* User Info Header */}
         <div className="px-3 py-4 border-b border-neutral-100 dark:border-neutral-700">
           <div className="flex items-center space-x-3">
             <Avatar className="w-12 h-12">
               <AvatarImage src={user.avatar} alt={user.name} />
               <AvatarFallback className="text-sm font-semibold bg-green-100 text-green-700">
-                {user.name.split(' ').map(n => n[0]).join('')}
+                {user.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1">
@@ -93,7 +97,10 @@ export function UserProfile({ className }: UserProfileProps) {
                 <h4 className="font-semibold text-neutral-900 dark:text-white">
                   {user.name}
                 </h4>
-                <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                <Badge
+                  variant="outline"
+                  className="text-xs bg-green-50 text-green-700 border-green-200"
+                >
                   {user.tier}
                 </Badge>
               </div>
@@ -149,7 +156,7 @@ export function UserProfile({ className }: UserProfileProps) {
             <User className="w-4 h-4 mr-3 text-neutral-600 dark:text-neutral-400" />
             <span className="font-medium">View Profile</span>
           </DropdownMenuItem>
-          
+
           <DropdownMenuItem className="cursor-pointer p-3 rounded-lg">
             <TrendingUp className="w-4 h-4 mr-3 text-neutral-600 dark:text-neutral-400" />
             <span className="font-medium">Portfolio Analytics</span>
@@ -159,7 +166,10 @@ export function UserProfile({ className }: UserProfileProps) {
             <Bell className="w-4 h-4 mr-3 text-neutral-600 dark:text-neutral-400" />
             <div className="flex items-center justify-between flex-1">
               <span className="font-medium">Notifications</span>
-              <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+              <Badge
+                variant="outline"
+                className="text-xs bg-green-50 text-green-700 border-green-200"
+              >
                 3
               </Badge>
             </div>

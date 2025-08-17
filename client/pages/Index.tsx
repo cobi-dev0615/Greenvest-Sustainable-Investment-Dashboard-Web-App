@@ -38,7 +38,7 @@ import {
   Download,
   Plus,
   RefreshCw,
-  TrendingDown as Trending
+  TrendingDown as Trending,
 } from "lucide-react";
 
 // Mock data for the dashboard
@@ -48,90 +48,134 @@ const portfolioData = {
   dayChangeValue: 2950,
   greenImpactScore: 87,
   carbonOffset: 12.5,
-  sdgAlignment: 6
+  sdgAlignment: 6,
 };
 
 const holdings = [
-  { 
-    name: "Tesla Inc", 
-    symbol: "TSLA", 
-    value: 32000, 
-    allocation: 25.1, 
-    change: 3.2, 
+  {
+    name: "Tesla Inc",
+    symbol: "TSLA",
+    value: 32000,
+    allocation: 25.1,
+    change: 3.2,
     price: 234.56,
     shares: 136.43,
     tags: ["Clean Energy", "Carbon Neutral"],
-    esgScore: 94 
+    esgScore: 94,
   },
-  { 
-    name: "Vestas Wind Systems", 
-    symbol: "VWS", 
-    value: 25600, 
-    allocation: 20.1, 
-    change: 1.8, 
-    price: 28.40,
+  {
+    name: "Vestas Wind Systems",
+    symbol: "VWS",
+    value: 25600,
+    allocation: 20.1,
+    change: 1.8,
+    price: 28.4,
     shares: 901.41,
     tags: ["Renewable Energy"],
-    esgScore: 92 
+    esgScore: 92,
   },
-  { 
-    name: "Beyond Meat", 
-    symbol: "BYND", 
-    value: 19200, 
-    allocation: 15.0, 
-    change: -0.5, 
+  {
+    name: "Beyond Meat",
+    symbol: "BYND",
+    value: 19200,
+    allocation: 15.0,
+    change: -0.5,
     price: 12.45,
     shares: 1542.61,
     tags: ["Sustainable Food"],
-    esgScore: 88 
+    esgScore: 88,
   },
-  { 
-    name: "Brookfield Renewable", 
-    symbol: "BEP", 
-    value: 22400, 
-    allocation: 17.5, 
-    change: 2.1, 
-    price: 31.20,
+  {
+    name: "Brookfield Renewable",
+    symbol: "BEP",
+    value: 22400,
+    allocation: 17.5,
+    change: 2.1,
+    price: 31.2,
     shares: 717.95,
     tags: ["Renewable Energy"],
-    esgScore: 91 
+    esgScore: 91,
   },
-  { 
-    name: "Unilever ESG Fund", 
-    symbol: "UL", 
-    value: 15300, 
-    allocation: 12.0, 
-    change: 0.9, 
+  {
+    name: "Unilever ESG Fund",
+    symbol: "UL",
+    value: 15300,
+    allocation: 12.0,
+    change: 0.9,
     price: 52.15,
     shares: 293.51,
     tags: ["Fair Trade", "Low Impact"],
-    esgScore: 89 
+    esgScore: 89,
   },
-  { 
-    name: "First Solar", 
-    symbol: "FSLR", 
-    value: 13150, 
-    allocation: 10.3, 
-    change: 4.2, 
+  {
+    name: "First Solar",
+    symbol: "FSLR",
+    value: 13150,
+    allocation: 10.3,
+    change: 4.2,
     price: 89.25,
     shares: 147.37,
     tags: ["Solar Energy", "Clean Tech"],
-    esgScore: 93 
-  }
+    esgScore: 93,
+  },
 ];
 
 const impactMetrics = [
-  { label: "Carbon Footprint Reduced", value: "12.5 tons", icon: Leaf, trend: "positive", percentage: 23 },
-  { label: "Clean Water Projects", value: "8 funded", icon: Droplets, trend: "positive", percentage: 15 },
-  { label: "Renewable Energy Generated", value: "450 MWh", icon: Sun, trend: "positive", percentage: 31 },
-  { label: "Waste Recycled", value: "2.3 tons", icon: Recycle, trend: "positive", percentage: 12 }
+  {
+    label: "Carbon Footprint Reduced",
+    value: "12.5 tons",
+    icon: Leaf,
+    trend: "positive",
+    percentage: 23,
+  },
+  {
+    label: "Clean Water Projects",
+    value: "8 funded",
+    icon: Droplets,
+    trend: "positive",
+    percentage: 15,
+  },
+  {
+    label: "Renewable Energy Generated",
+    value: "450 MWh",
+    icon: Sun,
+    trend: "positive",
+    percentage: 31,
+  },
+  {
+    label: "Waste Recycled",
+    value: "2.3 tons",
+    icon: Recycle,
+    trend: "positive",
+    percentage: 12,
+  },
 ];
 
 const achievements = [
-  { title: "Carbon Neutral Portfolio", description: "Achieved net-zero carbon impact", earned: true, date: "Dec 2024" },
-  { title: "Top 10% ESG Investor", description: "High environmental impact score", earned: true, date: "Nov 2024" },
-  { title: "Sustainable Pioneer", description: "6 months of green investing", earned: true, date: "Oct 2024" },
-  { title: "Clean Energy Champion", description: "50%+ renewable energy allocation", earned: false, progress: 73 }
+  {
+    title: "Carbon Neutral Portfolio",
+    description: "Achieved net-zero carbon impact",
+    earned: true,
+    date: "Dec 2024",
+  },
+  {
+    title: "Top 10% ESG Investor",
+    description: "High environmental impact score",
+    earned: true,
+    date: "Nov 2024",
+  },
+  {
+    title: "Sustainable Pioneer",
+    description: "6 months of green investing",
+    earned: true,
+    date: "Oct 2024",
+  },
+  {
+    title: "Clean Energy Champion",
+    description: "50%+ renewable energy allocation",
+    earned: false,
+    progress: 73,
+  },
 ];
 
 export default function Index() {
@@ -149,7 +193,9 @@ export default function Index() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-green-50">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <h2 className="text-xl font-semibold text-neutral-700">Loading Greenvest Dashboard...</h2>
+          <h2 className="text-xl font-semibold text-neutral-700">
+            Loading Greenvest Dashboard...
+          </h2>
         </div>
       </div>
     );
@@ -164,27 +210,39 @@ export default function Index() {
             {/* Logo and Navigation */}
             <div className="flex items-center space-x-8">
               <Logo size="md" />
-              
+
               <nav className="hidden md:flex space-x-6">
                 <Link to="/portfolio">
-                  <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                  <Button
+                    variant="ghost"
+                    className="text-sm font-medium h-8 px-3"
+                  >
                     Portfolio
                   </Button>
                 </Link>
                 <Link to="/invest">
-                  <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                  <Button
+                    variant="ghost"
+                    className="text-sm font-medium h-8 px-3"
+                  >
                     Markets
                   </Button>
                 </Link>
-                <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                <Button
+                  variant="ghost"
+                  className="text-sm font-medium h-8 px-3"
+                >
                   Impact
                 </Button>
-                <Button variant="ghost" className="text-sm font-medium h-8 px-3">
+                <Button
+                  variant="ghost"
+                  className="text-sm font-medium h-8 px-3"
+                >
                   Analytics
                 </Button>
               </nav>
             </div>
-            
+
             {/* Search and User Actions */}
             <div className="flex items-center space-x-3">
               <div className="relative hidden lg:block">
@@ -234,7 +292,9 @@ export default function Index() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Portfolio Value</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Total Portfolio Value
+                  </p>
                   <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                     ${portfolioData.totalValue.toLocaleString()}
                   </p>
@@ -259,15 +319,23 @@ export default function Index() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Green Impact Score</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Green Impact Score
+                  </p>
                   <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                     {portfolioData.greenImpactScore}
                   </p>
                   <div className="flex items-center space-x-2">
                     <div className="flex-1">
-                      <Progress value={portfolioData.greenImpactScore} className="h-2" />
+                      <Progress
+                        value={portfolioData.greenImpactScore}
+                        className="h-2"
+                      />
                     </div>
-                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                    <Badge
+                      variant="outline"
+                      className="text-xs bg-green-50 text-green-700 border-green-200"
+                    >
                       A+
                     </Badge>
                   </div>
@@ -283,13 +351,17 @@ export default function Index() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Carbon Offset</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Carbon Offset
+                  </p>
                   <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                     {portfolioData.carbonOffset} tons
                   </p>
                   <div className="flex items-center space-x-1">
                     <Activity className="w-4 h-4 text-blue-500" />
-                    <span className="text-sm text-blue-600 font-medium">This month</span>
+                    <span className="text-sm text-blue-600 font-medium">
+                      This month
+                    </span>
                   </div>
                 </div>
                 <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
@@ -303,13 +375,17 @@ export default function Index() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">SDG Goals</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    SDG Goals
+                  </p>
                   <p className="text-2xl font-bold text-neutral-900 dark:text-white">
                     {portfolioData.sdgAlignment}/17
                   </p>
                   <div className="flex items-center space-x-1">
                     <Target className="w-4 h-4 text-purple-500" />
-                    <span className="text-sm text-purple-600 font-medium">UN Goals</span>
+                    <span className="text-sm text-purple-600 font-medium">
+                      UN Goals
+                    </span>
                   </div>
                 </div>
                 <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
@@ -327,21 +403,23 @@ export default function Index() {
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg font-semibold">Portfolio Holdings</CardTitle>
+                  <CardTitle className="text-lg font-semibold">
+                    Portfolio Holdings
+                  </CardTitle>
                   <div className="flex items-center space-x-2">
-                  <Button variant="outline" size="sm">
-                    <Filter className="w-4 h-4 mr-2" />
-                    Filter
-                  </Button>
-                  <Button variant="secondary" size="sm">
-                    <Download className="w-4 h-4 mr-2" />
-                    Export
-                  </Button>
-                  <Button variant="ghost" size="sm">
-                    <RefreshCw className="w-4 h-4 mr-2" />
-                    Refresh
-                  </Button>
-                </div>
+                    <Button variant="outline" size="sm">
+                      <Filter className="w-4 h-4 mr-2" />
+                      Filter
+                    </Button>
+                    <Button variant="secondary" size="sm">
+                      <Download className="w-4 h-4 mr-2" />
+                      Export
+                    </Button>
+                    <Button variant="ghost" size="sm">
+                      <RefreshCw className="w-4 h-4 mr-2" />
+                      Refresh
+                    </Button>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
@@ -371,7 +449,10 @@ export default function Index() {
                     </thead>
                     <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700">
                       {holdings.map((holding, index) => (
-                        <tr key={index} className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors">
+                        <tr
+                          key={index}
+                          className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors"
+                        >
                           <td className="px-6 py-4">
                             <div className="flex items-center space-x-3">
                               <div className="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center">
@@ -387,11 +468,17 @@ export default function Index() {
                                   {holding.symbol}
                                 </p>
                                 <div className="flex space-x-1 mt-1">
-                                  {holding.tags.slice(0, 2).map((tag, tagIndex) => (
-                                    <Badge key={tagIndex} variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                                      {tag}
-                                    </Badge>
-                                  ))}
+                                  {holding.tags
+                                    .slice(0, 2)
+                                    .map((tag, tagIndex) => (
+                                      <Badge
+                                        key={tagIndex}
+                                        variant="outline"
+                                        className="text-xs bg-green-50 text-green-700 border-green-200"
+                                      >
+                                        {tag}
+                                      </Badge>
+                                    ))}
                                 </div>
                               </div>
                             </div>
@@ -412,7 +499,9 @@ export default function Index() {
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <div className={`flex items-center ${holding.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            <div
+                              className={`flex items-center ${holding.change >= 0 ? "text-green-600" : "text-red-600"}`}
+                            >
                               {holding.change >= 0 ? (
                                 <ArrowUpRight className="w-4 h-4 mr-1" />
                               ) : (
@@ -426,7 +515,10 @@ export default function Index() {
                           <td className="px-6 py-4">
                             <div className="flex items-center space-x-2">
                               <div className="flex-1">
-                                <Progress value={holding.esgScore} className="h-2" />
+                                <Progress
+                                  value={holding.esgScore}
+                                  className="h-2"
+                                />
                               </div>
                               <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                                 {holding.esgScore}
@@ -452,12 +544,17 @@ export default function Index() {
             {/* Impact Metrics */}
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
-                <CardTitle className="text-lg font-semibold">Impact Metrics</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  Impact Metrics
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-4">
                   {impactMetrics.map((metric, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-neutral-50 dark:bg-neutral-700/50">
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 rounded-lg bg-neutral-50 dark:bg-neutral-700/50"
+                    >
                       <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
                           <metric.icon className="w-5 h-5 text-green-600" />
@@ -472,9 +569,14 @@ export default function Index() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400">+{metric.percentage}%</p>
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                          +{metric.percentage}%
+                        </p>
                         <div className="w-16 mt-1">
-                          <Progress value={metric.percentage * 3} className="h-1" />
+                          <Progress
+                            value={metric.percentage * 3}
+                            className="h-1"
+                          />
                         </div>
                       </div>
                     </div>
@@ -494,35 +596,55 @@ export default function Index() {
               <CardContent className="p-6">
                 <div className="space-y-3">
                   {achievements.map((achievement, index) => (
-                    <div key={index} className={`p-4 rounded-lg border transition-all ${
-                      achievement.earned 
-                        ? 'border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800' 
-                        : 'border-neutral-200 bg-neutral-50 dark:bg-neutral-700/50 dark:border-neutral-600'
-                    }`}>
+                    <div
+                      key={index}
+                      className={`p-4 rounded-lg border transition-all ${
+                        achievement.earned
+                          ? "border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-800"
+                          : "border-neutral-200 bg-neutral-50 dark:bg-neutral-700/50 dark:border-neutral-600"
+                      }`}
+                    >
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
-                          <p className={`font-medium text-sm ${
-                            achievement.earned ? 'text-green-900 dark:text-green-100' : 'text-neutral-700 dark:text-neutral-300'
-                          }`}>
+                          <p
+                            className={`font-medium text-sm ${
+                              achievement.earned
+                                ? "text-green-900 dark:text-green-100"
+                                : "text-neutral-700 dark:text-neutral-300"
+                            }`}
+                          >
                             {achievement.title}
                           </p>
-                          <p className={`text-xs mt-1 ${
-                            achievement.earned ? 'text-green-700 dark:text-green-300' : 'text-neutral-500 dark:text-neutral-400'
-                          }`}>
+                          <p
+                            className={`text-xs mt-1 ${
+                              achievement.earned
+                                ? "text-green-700 dark:text-green-300"
+                                : "text-neutral-500 dark:text-neutral-400"
+                            }`}
+                          >
                             {achievement.description}
                           </p>
                           {achievement.earned ? (
                             <p className="text-xs text-green-600 dark:text-green-400 mt-2 font-medium">
                               Earned {achievement.date}
                             </p>
-                          ) : achievement.progress && (
-                            <div className="mt-2">
-                              <div className="flex justify-between items-center mb-1">
-                                <span className="text-xs text-neutral-600 dark:text-neutral-400">Progress</span>
-                                <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">{achievement.progress}%</span>
+                          ) : (
+                            achievement.progress && (
+                              <div className="mt-2">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                                    Progress
+                                  </span>
+                                  <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                                    {achievement.progress}%
+                                  </span>
+                                </div>
+                                <Progress
+                                  value={achievement.progress}
+                                  className="h-1.5"
+                                />
                               </div>
-                              <Progress value={achievement.progress} className="h-1.5" />
-                            </div>
+                            )
                           )}
                         </div>
                         {achievement.earned && (
@@ -538,18 +660,27 @@ export default function Index() {
             {/* Quick Actions */}
             <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
               <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
-                <CardTitle className="text-lg font-semibold">Quick Actions</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  Quick Actions
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-3">
                   <Link to="/invest">
-                    <Button variant="gradient" size="lg" className="w-full justify-start">
+                    <Button
+                      variant="gradient"
+                      size="lg"
+                      className="w-full justify-start"
+                    >
                       <Plus className="w-4 h-4 mr-2" />
                       Invest in Green Assets
                     </Button>
                   </Link>
                   <Link to="/portfolio">
-                    <Button variant="outline" className="w-full justify-start hover:bg-green-50 dark:hover:bg-green-900/20">
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start hover:bg-green-50 dark:hover:bg-green-900/20"
+                    >
                       <BarChart3 className="w-4 h-4 mr-2" />
                       View Portfolio
                     </Button>
@@ -558,7 +689,10 @@ export default function Index() {
                     <Download className="w-4 h-4 mr-2" />
                     Download Report
                   </Button>
-                  <Button variant="ghost" className="w-full justify-start text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-900/20">
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-900/20"
+                  >
                     <Target className="w-4 h-4 mr-2" />
                     Set Impact Goals
                   </Button>

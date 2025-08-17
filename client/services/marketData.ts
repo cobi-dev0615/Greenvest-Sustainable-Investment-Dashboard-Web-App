@@ -47,31 +47,149 @@ export interface PortfolioHolding {
 
 // Simulated real-time data that updates every few seconds
 const STOCK_SYMBOLS = [
-  'TSLA', 'ENPH', 'FSLR', 'SEDG', 'PLUG', 'BE', 'ICLN', 'PBW', 'QCLN', 'HASI',
-  'BEP', 'NEE', 'DQ', 'RUN', 'SPWR', 'CSIQ', 'JKS', 'NOVA', 'MAXN', 'ARRY'
+  "TSLA",
+  "ENPH",
+  "FSLR",
+  "SEDG",
+  "PLUG",
+  "BE",
+  "ICLN",
+  "PBW",
+  "QCLN",
+  "HASI",
+  "BEP",
+  "NEE",
+  "DQ",
+  "RUN",
+  "SPWR",
+  "CSIQ",
+  "JKS",
+  "NOVA",
+  "MAXN",
+  "ARRY",
 ];
 
 const ESG_STOCKS = {
-  'TSLA': { name: 'Tesla Inc', sector: 'Electric Vehicles', esgScore: 94, tags: ['Clean Energy', 'Carbon Neutral'] },
-  'ENPH': { name: 'Enphase Energy', sector: 'Solar Energy', esgScore: 92, tags: ['Solar Energy', 'Clean Tech'] },
-  'FSLR': { name: 'First Solar', sector: 'Solar Energy', esgScore: 93, tags: ['Solar Energy', 'Clean Tech'] },
-  'SEDG': { name: 'SolarEdge Technologies', sector: 'Solar Energy', esgScore: 90, tags: ['Solar Energy'] },
-  'PLUG': { name: 'Plug Power', sector: 'Hydrogen Energy', esgScore: 88, tags: ['Hydrogen', 'Clean Energy'] },
-  'BE': { name: 'Bloom Energy', sector: 'Fuel Cells', esgScore: 89, tags: ['Fuel Cells', 'Clean Energy'] },
-  'ICLN': { name: 'iShares Clean Energy ETF', sector: 'Clean Energy ETF', esgScore: 91, tags: ['Clean Energy', 'ETF'] },
-  'PBW': { name: 'PowerShares Clean Energy', sector: 'Clean Energy ETF', esgScore: 90, tags: ['Clean Energy', 'ETF'] },
-  'QCLN': { name: 'First Trust Clean Edge', sector: 'Clean Energy ETF', esgScore: 89, tags: ['Clean Energy', 'ETF'] },
-  'HASI': { name: 'Hannon Armstrong', sector: 'Sustainable Infrastructure', esgScore: 95, tags: ['Infrastructure', 'ESG'] },
-  'BEP': { name: 'Brookfield Renewable', sector: 'Renewable Energy', esgScore: 91, tags: ['Renewable Energy'] },
-  'NEE': { name: 'NextEra Energy', sector: 'Renewable Energy', esgScore: 87, tags: ['Renewable Energy', 'Utilities'] },
-  'DQ': { name: 'Daqo New Energy', sector: 'Solar Energy', esgScore: 85, tags: ['Solar Energy'] },
-  'RUN': { name: 'Sunrun Inc', sector: 'Solar Energy', esgScore: 88, tags: ['Solar Energy', 'Residential'] },
-  'SPWR': { name: 'SunPower Corporation', sector: 'Solar Energy', esgScore: 89, tags: ['Solar Energy'] },
-  'CSIQ': { name: 'Canadian Solar', sector: 'Solar Energy', esgScore: 86, tags: ['Solar Energy'] },
-  'JKS': { name: 'JinkoSolar', sector: 'Solar Energy', esgScore: 84, tags: ['Solar Energy'] },
-  'NOVA': { name: 'Sunnova Energy', sector: 'Solar Energy', esgScore: 87, tags: ['Solar Energy', 'Residential'] },
-  'MAXN': { name: 'Maxeon Solar Technologies', sector: 'Solar Energy', esgScore: 88, tags: ['Solar Energy'] },
-  'ARRY': { name: 'Array Technologies', sector: 'Solar Energy', esgScore: 86, tags: ['Solar Energy', 'Infrastructure'] }
+  TSLA: {
+    name: "Tesla Inc",
+    sector: "Electric Vehicles",
+    esgScore: 94,
+    tags: ["Clean Energy", "Carbon Neutral"],
+  },
+  ENPH: {
+    name: "Enphase Energy",
+    sector: "Solar Energy",
+    esgScore: 92,
+    tags: ["Solar Energy", "Clean Tech"],
+  },
+  FSLR: {
+    name: "First Solar",
+    sector: "Solar Energy",
+    esgScore: 93,
+    tags: ["Solar Energy", "Clean Tech"],
+  },
+  SEDG: {
+    name: "SolarEdge Technologies",
+    sector: "Solar Energy",
+    esgScore: 90,
+    tags: ["Solar Energy"],
+  },
+  PLUG: {
+    name: "Plug Power",
+    sector: "Hydrogen Energy",
+    esgScore: 88,
+    tags: ["Hydrogen", "Clean Energy"],
+  },
+  BE: {
+    name: "Bloom Energy",
+    sector: "Fuel Cells",
+    esgScore: 89,
+    tags: ["Fuel Cells", "Clean Energy"],
+  },
+  ICLN: {
+    name: "iShares Clean Energy ETF",
+    sector: "Clean Energy ETF",
+    esgScore: 91,
+    tags: ["Clean Energy", "ETF"],
+  },
+  PBW: {
+    name: "PowerShares Clean Energy",
+    sector: "Clean Energy ETF",
+    esgScore: 90,
+    tags: ["Clean Energy", "ETF"],
+  },
+  QCLN: {
+    name: "First Trust Clean Edge",
+    sector: "Clean Energy ETF",
+    esgScore: 89,
+    tags: ["Clean Energy", "ETF"],
+  },
+  HASI: {
+    name: "Hannon Armstrong",
+    sector: "Sustainable Infrastructure",
+    esgScore: 95,
+    tags: ["Infrastructure", "ESG"],
+  },
+  BEP: {
+    name: "Brookfield Renewable",
+    sector: "Renewable Energy",
+    esgScore: 91,
+    tags: ["Renewable Energy"],
+  },
+  NEE: {
+    name: "NextEra Energy",
+    sector: "Renewable Energy",
+    esgScore: 87,
+    tags: ["Renewable Energy", "Utilities"],
+  },
+  DQ: {
+    name: "Daqo New Energy",
+    sector: "Solar Energy",
+    esgScore: 85,
+    tags: ["Solar Energy"],
+  },
+  RUN: {
+    name: "Sunrun Inc",
+    sector: "Solar Energy",
+    esgScore: 88,
+    tags: ["Solar Energy", "Residential"],
+  },
+  SPWR: {
+    name: "SunPower Corporation",
+    sector: "Solar Energy",
+    esgScore: 89,
+    tags: ["Solar Energy"],
+  },
+  CSIQ: {
+    name: "Canadian Solar",
+    sector: "Solar Energy",
+    esgScore: 86,
+    tags: ["Solar Energy"],
+  },
+  JKS: {
+    name: "JinkoSolar",
+    sector: "Solar Energy",
+    esgScore: 84,
+    tags: ["Solar Energy"],
+  },
+  NOVA: {
+    name: "Sunnova Energy",
+    sector: "Solar Energy",
+    esgScore: 87,
+    tags: ["Solar Energy", "Residential"],
+  },
+  MAXN: {
+    name: "Maxeon Solar Technologies",
+    sector: "Solar Energy",
+    esgScore: 88,
+    tags: ["Solar Energy"],
+  },
+  ARRY: {
+    name: "Array Technologies",
+    sector: "Solar Energy",
+    esgScore: 86,
+    tags: ["Solar Energy", "Infrastructure"],
+  },
 };
 
 // Generate realistic price data
@@ -85,31 +203,31 @@ function generateChartData(symbol: string, days: number = 30): ChartData[] {
   const data: ChartData[] = [];
   const basePrice = Math.random() * 300 + 50; // Random base price between $50-$350
   let currentPrice = basePrice;
-  
+
   const now = Date.now();
-  
+
   for (let i = days; i >= 0; i--) {
-    const timestamp = now - (i * 24 * 60 * 60 * 1000); // Go back i days
-    
+    const timestamp = now - i * 24 * 60 * 60 * 1000; // Go back i days
+
     const open = currentPrice;
     const volatility = Math.random() * 0.05 + 0.01; // 1-6% daily volatility
     const high = open * (1 + Math.random() * volatility);
     const low = open * (1 - Math.random() * volatility);
     const close = low + Math.random() * (high - low);
     const volume = Math.floor(Math.random() * 10000000) + 1000000; // 1M-11M volume
-    
+
     data.push({
       timestamp,
       open,
       high,
       low,
       close,
-      volume
+      volume,
     });
-    
+
     currentPrice = close;
   }
-  
+
   return data;
 }
 
@@ -122,9 +240,9 @@ export class MarketDataService {
 
   async getStockData(symbol: string): Promise<StockData> {
     const now = Date.now();
-    
+
     // Check if we have cached data and it's recent
-    if (this.cache.has(symbol) && (now - this.lastUpdate) < this.updateInterval) {
+    if (this.cache.has(symbol) && now - this.lastUpdate < this.updateInterval) {
       return this.cache.get(symbol)!;
     }
 
@@ -137,7 +255,7 @@ export class MarketDataService {
     const basePrice = Math.random() * 300 + 50;
     const change = (Math.random() - 0.5) * 10; // -$5 to +$5 change
     const changePercent = (change / basePrice) * 100;
-    
+
     const stockData: StockData = {
       symbol,
       name: stockInfo.name,
@@ -155,28 +273,32 @@ export class MarketDataService {
       yearHigh: basePrice * 1.5,
       yearLow: basePrice * 0.6,
       dividendYield: Math.random() * 3,
-      lastUpdated: new Date().toISOString()
+      lastUpdated: new Date().toISOString(),
     };
 
     this.cache.set(symbol, stockData);
     this.lastUpdate = now;
-    
+
     return stockData;
   }
 
   async getMultipleStocks(symbols: string[]): Promise<StockData[]> {
-    const promises = symbols.map(symbol => this.getStockData(symbol));
+    const promises = symbols.map((symbol) => this.getStockData(symbol));
     return Promise.all(promises);
   }
 
-  async getChartData(symbol: string, period: string = '1M'): Promise<ChartData[]> {
+  async getChartData(
+    symbol: string,
+    period: string = "1M",
+  ): Promise<ChartData[]> {
     if (this.chartCache.has(symbol)) {
       return this.chartCache.get(symbol)!;
     }
 
-    const days = period === '1D' ? 1 : period === '1W' ? 7 : period === '1M' ? 30 : 365;
+    const days =
+      period === "1D" ? 1 : period === "1W" ? 7 : period === "1M" ? 30 : 365;
     const chartData = generateChartData(symbol, days);
-    
+
     this.chartCache.set(symbol, chartData);
     return chartData;
   }
@@ -187,10 +309,11 @@ export class MarketDataService {
 
   async searchStocks(query: string): Promise<StockData[]> {
     const allStocks = await this.getESGStocks();
-    return allStocks.filter(stock => 
-      stock.name.toLowerCase().includes(query.toLowerCase()) ||
-      stock.symbol.toLowerCase().includes(query.toLowerCase()) ||
-      stock.sector.toLowerCase().includes(query.toLowerCase())
+    return allStocks.filter(
+      (stock) =>
+        stock.name.toLowerCase().includes(query.toLowerCase()) ||
+        stock.symbol.toLowerCase().includes(query.toLowerCase()) ||
+        stock.sector.toLowerCase().includes(query.toLowerCase()),
     );
   }
 
@@ -198,8 +321,8 @@ export class MarketDataService {
   async getPortfolioHoldings(): Promise<PortfolioHolding[]> {
     const holdings: PortfolioHolding[] = [
       {
-        symbol: 'TSLA',
-        name: 'Tesla Inc',
+        symbol: "TSLA",
+        name: "Tesla Inc",
         shares: 136.43,
         avgCost: 234.56,
         currentPrice: 0,
@@ -207,25 +330,25 @@ export class MarketDataService {
         gainLoss: 0,
         gainLossPercent: 0,
         esgScore: 94,
-        tags: ['Clean Energy', 'Carbon Neutral'],
-        lastUpdated: new Date().toISOString()
+        tags: ["Clean Energy", "Carbon Neutral"],
+        lastUpdated: new Date().toISOString(),
       },
       {
-        symbol: 'ENPH',
-        name: 'Enphase Energy',
+        symbol: "ENPH",
+        name: "Enphase Energy",
         shares: 901.41,
-        avgCost: 28.40,
+        avgCost: 28.4,
         currentPrice: 0,
         totalValue: 0,
         gainLoss: 0,
         gainLossPercent: 0,
         esgScore: 92,
-        tags: ['Solar Energy', 'Clean Tech'],
-        lastUpdated: new Date().toISOString()
+        tags: ["Solar Energy", "Clean Tech"],
+        lastUpdated: new Date().toISOString(),
       },
       {
-        symbol: 'FSLR',
-        name: 'First Solar',
+        symbol: "FSLR",
+        name: "First Solar",
         shares: 147.37,
         avgCost: 89.25,
         currentPrice: 0,
@@ -233,9 +356,9 @@ export class MarketDataService {
         gainLoss: 0,
         gainLossPercent: 0,
         esgScore: 93,
-        tags: ['Solar Energy', 'Clean Tech'],
-        lastUpdated: new Date().toISOString()
-      }
+        tags: ["Solar Energy", "Clean Tech"],
+        lastUpdated: new Date().toISOString(),
+      },
     ];
 
     // Update with current prices
@@ -243,8 +366,9 @@ export class MarketDataService {
       const stockData = await this.getStockData(holding.symbol);
       holding.currentPrice = stockData.price;
       holding.totalValue = holding.shares * holding.currentPrice;
-      holding.gainLoss = holding.totalValue - (holding.shares * holding.avgCost);
-      holding.gainLossPercent = (holding.gainLoss / (holding.shares * holding.avgCost)) * 100;
+      holding.gainLoss = holding.totalValue - holding.shares * holding.avgCost;
+      holding.gainLossPercent =
+        (holding.gainLoss / (holding.shares * holding.avgCost)) * 100;
     }
 
     return holdings;
@@ -263,20 +387,20 @@ export class RealTimeDataService {
     if (!this.subscribers.has(symbol)) {
       this.subscribers.set(symbol, []);
     }
-    
+
     this.subscribers.get(symbol)!.push(callback);
-    
+
     // Start real-time updates for this symbol
     if (!this.intervals.has(symbol)) {
       const interval = setInterval(async () => {
         try {
           const data = await marketDataService.getStockData(symbol);
-          this.subscribers.get(symbol)?.forEach(cb => cb(data));
+          this.subscribers.get(symbol)?.forEach((cb) => cb(data));
         } catch (error) {
           console.error(`Error updating ${symbol}:`, error);
         }
       }, 5000); // Update every 5 seconds
-      
+
       this.intervals.set(symbol, interval);
     }
   }
@@ -288,7 +412,7 @@ export class RealTimeDataService {
       if (index > -1) {
         subscribers.splice(index, 1);
       }
-      
+
       // If no more subscribers, stop the interval
       if (subscribers.length === 0) {
         const interval = this.intervals.get(symbol);
@@ -301,7 +425,7 @@ export class RealTimeDataService {
   }
 
   cleanup() {
-    this.intervals.forEach(interval => clearInterval(interval));
+    this.intervals.forEach((interval) => clearInterval(interval));
     this.intervals.clear();
     this.subscribers.clear();
   }

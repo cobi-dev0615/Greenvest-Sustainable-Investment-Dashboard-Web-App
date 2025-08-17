@@ -3,7 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, TrendingDown, Activity } from "lucide-react";
-import { marketDataService, type ChartData, type StockData } from "@/services/marketData";
+import {
+  marketDataService,
+  type ChartData,
+  type StockData,
+} from "@/services/marketData";
 
 interface TradingChartProps {
   symbol: string;
@@ -11,7 +15,11 @@ interface TradingChartProps {
   className?: string;
 }
 
-export function TradingChart({ symbol, stockData, className }: TradingChartProps) {
+export function TradingChart({
+  symbol,
+  stockData,
+  className,
+}: TradingChartProps) {
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [selectedPeriod, setSelectedPeriod] = useState("1M");
   const [loading, setLoading] = useState(true);
@@ -21,7 +29,7 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
     { value: "1W", label: "1W" },
     { value: "1M", label: "1M" },
     { value: "3M", label: "3M" },
-    { value: "1Y", label: "1Y" }
+    { value: "1Y", label: "1Y" },
   ];
 
   useEffect(() => {
@@ -42,17 +50,17 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
 
   const createSVGPath = (data: ChartData[], width: number, height: number) => {
     if (data.length === 0) return "";
-    
-    const maxPrice = Math.max(...data.map(d => d.high));
-    const minPrice = Math.min(...data.map(d => d.low));
+
+    const maxPrice = Math.max(...data.map((d) => d.high));
+    const minPrice = Math.min(...data.map((d) => d.low));
     const priceRange = maxPrice - minPrice;
-    
+
     const points = data.map((d, i) => {
       const x = (i / (data.length - 1)) * width;
       const y = height - ((d.close - minPrice) / priceRange) * height;
       return `${x},${y}`;
     });
-    
+
     return `M ${points.join(" L ")}`;
   };
 
@@ -81,7 +89,9 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
 
   if (loading) {
     return (
-      <Card className={`border-0 bg-white dark:bg-neutral-800 shadow-sm ${className}`}>
+      <Card
+        className={`border-0 bg-white dark:bg-neutral-800 shadow-sm ${className}`}
+      >
         <CardContent className="p-6">
           <div className="animate-pulse">
             <div className="h-4 bg-neutral-200 dark:bg-neutral-700 rounded w-1/4 mb-4"></div>
@@ -96,7 +106,9 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
   const chartColor = getChartColor();
 
   return (
-    <Card className={`border-0 bg-white dark:bg-neutral-800 shadow-sm ${className}`}>
+    <Card
+      className={`border-0 bg-white dark:bg-neutral-800 shadow-sm ${className}`}
+    >
       <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
         <div className="flex items-center justify-between">
           <div>
@@ -108,17 +120,21 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
                 <span className="text-2xl font-bold text-neutral-900 dark:text-white">
                   {formatPrice(stockData.price)}
                 </span>
-                <div className={`flex items-center ${changePercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <div
+                  className={`flex items-center ${changePercent >= 0 ? "text-green-600" : "text-red-600"}`}
+                >
                   {changePercent >= 0 ? (
                     <TrendingUp className="w-4 h-4 mr-1" />
                   ) : (
                     <TrendingDown className="w-4 h-4 mr-1" />
                   )}
                   <span className="font-medium">
-                    {changePercent >= 0 ? '+' : ''}{changePercent.toFixed(2)}%
+                    {changePercent >= 0 ? "+" : ""}
+                    {changePercent.toFixed(2)}%
                   </span>
                   <span className="text-sm ml-2">
-                    ({change >= 0 ? '+' : ''}{formatPrice(change)})
+                    ({change >= 0 ? "+" : ""}
+                    {formatPrice(change)})
                   </span>
                 </div>
               </div>
@@ -150,27 +166,52 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
           >
             {/* Grid lines */}
             <defs>
-              <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse">
-                <path d="M 60 0 L 0 0 0 30" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.1"/>
+              <pattern
+                id="grid"
+                width="60"
+                height="30"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 60 0 L 0 0 0 30"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="0.5"
+                  opacity="0.1"
+                />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
-            
+
             {/* Price line */}
             {chartData.length > 0 && (
               <>
                 {/* Area fill */}
                 <defs>
-                  <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor={chartColor} stopOpacity="0.2" />
-                    <stop offset="100%" stopColor={chartColor} stopOpacity="0.02" />
+                  <linearGradient
+                    id="areaGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      stopColor={chartColor}
+                      stopOpacity="0.2"
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={chartColor}
+                      stopOpacity="0.02"
+                    />
                   </linearGradient>
                 </defs>
                 <path
                   d={`${createSVGPath(chartData, 600, 240)} L 600,240 L 0,240 Z`}
                   fill="url(#areaGradient)"
                 />
-                
+
                 {/* Price line */}
                 <path
                   d={createSVGPath(chartData, 600, 240)}
@@ -180,31 +221,35 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                
+
                 {/* Data points */}
-                {selectedPeriod === "1D" && chartData.map((point, index) => {
-                  if (index % Math.ceil(chartData.length / 10) === 0) {
-                    const x = (index / (chartData.length - 1)) * 600;
-                    const maxPrice = Math.max(...chartData.map(d => d.high));
-                    const minPrice = Math.min(...chartData.map(d => d.low));
-                    const priceRange = maxPrice - minPrice;
-                    const y = 240 - ((point.close - minPrice) / priceRange) * 240;
-                    
-                    return (
-                      <circle
-                        key={index}
-                        cx={x}
-                        cy={y}
-                        r="3"
-                        fill={chartColor}
-                        className="hover:r-4 transition-all cursor-pointer"
-                      >
-                        <title>{`${new Date(point.timestamp).toLocaleTimeString()}: ${formatPrice(point.close)}`}</title>
-                      </circle>
-                    );
-                  }
-                  return null;
-                })}
+                {selectedPeriod === "1D" &&
+                  chartData.map((point, index) => {
+                    if (index % Math.ceil(chartData.length / 10) === 0) {
+                      const x = (index / (chartData.length - 1)) * 600;
+                      const maxPrice = Math.max(
+                        ...chartData.map((d) => d.high),
+                      );
+                      const minPrice = Math.min(...chartData.map((d) => d.low));
+                      const priceRange = maxPrice - minPrice;
+                      const y =
+                        240 - ((point.close - minPrice) / priceRange) * 240;
+
+                      return (
+                        <circle
+                          key={index}
+                          cx={x}
+                          cy={y}
+                          r="3"
+                          fill={chartColor}
+                          className="hover:r-4 transition-all cursor-pointer"
+                        >
+                          <title>{`${new Date(point.timestamp).toLocaleTimeString()}: ${formatPrice(point.close)}`}</title>
+                        </circle>
+                      );
+                    }
+                    return null;
+                  })}
               </>
             )}
           </svg>
@@ -217,7 +262,7 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
               Open
             </p>
             <p className="text-sm font-semibold text-neutral-900 dark:text-white mt-1">
-              {chartData.length > 0 ? formatPrice(chartData[0].open) : '--'}
+              {chartData.length > 0 ? formatPrice(chartData[0].open) : "--"}
             </p>
           </div>
           <div className="text-center">
@@ -225,7 +270,9 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
               High
             </p>
             <p className="text-sm font-semibold text-green-600 mt-1">
-              {chartData.length > 0 ? formatPrice(Math.max(...chartData.map(d => d.high))) : '--'}
+              {chartData.length > 0
+                ? formatPrice(Math.max(...chartData.map((d) => d.high)))
+                : "--"}
             </p>
           </div>
           <div className="text-center">
@@ -233,7 +280,9 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
               Low
             </p>
             <p className="text-sm font-semibold text-red-600 mt-1">
-              {chartData.length > 0 ? formatPrice(Math.min(...chartData.map(d => d.low))) : '--'}
+              {chartData.length > 0
+                ? formatPrice(Math.min(...chartData.map((d) => d.low)))
+                : "--"}
             </p>
           </div>
           <div className="text-center">
@@ -241,7 +290,9 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
               Volume
             </p>
             <p className="text-sm font-semibold text-neutral-900 dark:text-white mt-1">
-              {chartData.length > 0 ? formatVolume(chartData[chartData.length - 1].volume) : '--'}
+              {chartData.length > 0
+                ? formatVolume(chartData[chartData.length - 1].volume)
+                : "--"}
             </p>
           </div>
         </div>
@@ -251,26 +302,34 @@ export function TradingChart({ symbol, stockData, className }: TradingChartProps
           <div className="mt-6 pt-6 border-t border-neutral-100 dark:border-neutral-700">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
               <div>
-                <p className="text-neutral-500 dark:text-neutral-400">Market Cap</p>
+                <p className="text-neutral-500 dark:text-neutral-400">
+                  Market Cap
+                </p>
                 <p className="font-semibold text-neutral-900 dark:text-white">
                   ${(stockData.marketCap / 1000000000).toFixed(1)}B
                 </p>
               </div>
               <div>
-                <p className="text-neutral-500 dark:text-neutral-400">P/E Ratio</p>
+                <p className="text-neutral-500 dark:text-neutral-400">
+                  P/E Ratio
+                </p>
                 <p className="font-semibold text-neutral-900 dark:text-white">
                   {stockData.peRatio.toFixed(1)}
                 </p>
               </div>
               <div>
-                <p className="text-neutral-500 dark:text-neutral-400">ESG Score</p>
+                <p className="text-neutral-500 dark:text-neutral-400">
+                  ESG Score
+                </p>
                 <div className="flex items-center space-x-2">
-                  <Badge 
-                    variant="outline" 
+                  <Badge
+                    variant="outline"
                     className={`text-xs ${
-                      stockData.esgScore >= 90 ? 'bg-green-50 text-green-700 border-green-200' :
-                      stockData.esgScore >= 80 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                      'bg-yellow-50 text-yellow-700 border-yellow-200'
+                      stockData.esgScore >= 90
+                        ? "bg-green-50 text-green-700 border-green-200"
+                        : stockData.esgScore >= 80
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : "bg-yellow-50 text-yellow-700 border-yellow-200"
                     }`}
                   >
                     {stockData.esgScore}

@@ -9,14 +9,14 @@ interface LogoProps {
 export function Logo({ className, size = "md", showText = true }: LogoProps) {
   const sizeClasses = {
     sm: "w-6 h-6",
-    md: "w-8 h-8", 
-    lg: "w-12 h-12"
+    md: "w-8 h-8",
+    lg: "w-12 h-12",
   };
 
   const textSizeClasses = {
     sm: "text-lg",
     md: "text-xl",
-    lg: "text-2xl"
+    lg: "text-2xl",
   };
 
   return (
@@ -30,17 +30,29 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
         >
           {/* Outer circle - sophisticated gradient */}
           <defs>
-            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient
+              id="logoGradient"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
               <stop offset="0%" stopColor="#10b981" />
               <stop offset="50%" stopColor="#059669" />
               <stop offset="100%" stopColor="#047857" />
             </linearGradient>
-            <linearGradient id="leafGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient
+              id="leafGradient"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
               <stop offset="0%" stopColor="#ffffff" />
               <stop offset="100%" stopColor="#f0fdf4" />
             </linearGradient>
           </defs>
-          
+
           {/* Background circle with sophisticated styling */}
           <circle
             cx="20"
@@ -50,7 +62,7 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
             stroke="#065f46"
             strokeWidth="0.5"
           />
-          
+
           {/* Inner decorative ring */}
           <circle
             cx="20"
@@ -60,7 +72,7 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
             stroke="rgba(255,255,255,0.2)"
             strokeWidth="0.5"
           />
-          
+
           {/* Stylized leaf/growth symbol */}
           <g transform="translate(10, 8)">
             {/* Main leaf shape */}
@@ -69,7 +81,7 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
               fill="url(#leafGradient)"
               opacity="0.9"
             />
-            
+
             {/* Leaf vein */}
             <path
               d="M10 4L10 20"
@@ -77,7 +89,7 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
               strokeWidth="1"
               opacity="0.7"
             />
-            
+
             {/* Side veins */}
             <path
               d="M8 8L10 10L12 8"
@@ -93,13 +105,13 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
               fill="none"
               opacity="0.6"
             />
-            
+
             {/* Growth indicator dots */}
             <circle cx="6" cy="8" r="1" fill="#ffffff" opacity="0.8" />
             <circle cx="14" cy="10" r="0.8" fill="#ffffff" opacity="0.6" />
             <circle cx="12" cy="18" r="0.6" fill="#ffffff" opacity="0.4" />
           </g>
-          
+
           {/* Subtle shine effect */}
           <ellipse
             cx="15"
@@ -111,12 +123,14 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
           />
         </svg>
       </div>
-      
+
       {showText && (
-        <span className={cn(
-          "font-bold tracking-tight text-neutral-900 dark:text-white",
-          textSizeClasses[size]
-        )}>
+        <span
+          className={cn(
+            "font-bold tracking-tight text-neutral-900 dark:text-white",
+            textSizeClasses[size],
+          )}
+        >
           Greenvest
         </span>
       )}

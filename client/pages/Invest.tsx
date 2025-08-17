@@ -8,13 +8,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Logo } from "@/components/ui/logo";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { UserProfile } from "@/components/ui/user-profile";
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  Leaf, 
-  Award, 
-  Target, 
-  BarChart3, 
+import {
+  TrendingUp,
+  TrendingDown,
+  Leaf,
+  Award,
+  Target,
+  BarChart3,
   Search,
   ArrowLeft,
   Star,
@@ -32,9 +32,13 @@ import {
   Droplets,
   Sun,
   Wind,
-  Factory
+  Factory,
 } from "lucide-react";
-import { marketDataService, realTimeDataService, type StockData } from "@/services/marketData";
+import {
+  marketDataService,
+  realTimeDataService,
+  type StockData,
+} from "@/services/marketData";
 
 export default function Invest() {
   const [stocks, setStocks] = useState<StockData[]>([]);
@@ -46,7 +50,7 @@ export default function Invest() {
 
   useEffect(() => {
     loadMarketData();
-    
+
     // Set up real-time updates for visible stocks
     const interval = setInterval(() => {
       if (stocks.length > 0) {
@@ -105,21 +109,58 @@ export default function Invest() {
     setWatchlist(newWatchlist);
   };
 
-  const filteredStocks = stocks.filter(stock => {
+  const filteredStocks = stocks.filter((stock) => {
     if (selectedCategory === "all") return true;
-    if (selectedCategory === "solar") return stock.sector.toLowerCase().includes("solar");
-    if (selectedCategory === "wind") return stock.sector.toLowerCase().includes("wind") || stock.name.toLowerCase().includes("wind");
-    if (selectedCategory === "electric") return stock.sector.toLowerCase().includes("electric") || stock.name.toLowerCase().includes("tesla");
-    if (selectedCategory === "etf") return stock.sector.toLowerCase().includes("etf");
+    if (selectedCategory === "solar")
+      return stock.sector.toLowerCase().includes("solar");
+    if (selectedCategory === "wind")
+      return (
+        stock.sector.toLowerCase().includes("wind") ||
+        stock.name.toLowerCase().includes("wind")
+      );
+    if (selectedCategory === "electric")
+      return (
+        stock.sector.toLowerCase().includes("electric") ||
+        stock.name.toLowerCase().includes("tesla")
+      );
+    if (selectedCategory === "etf")
+      return stock.sector.toLowerCase().includes("etf");
     return true;
   });
 
   const categories = [
     { id: "all", label: "All ESG", icon: Globe, count: stocks.length },
-    { id: "solar", label: "Solar Energy", icon: Sun, count: stocks.filter(s => s.sector.toLowerCase().includes("solar")).length },
-    { id: "wind", label: "Wind Power", icon: Wind, count: stocks.filter(s => s.sector.toLowerCase().includes("wind")).length },
-    { id: "electric", label: "Electric Vehicles", icon: Zap, count: stocks.filter(s => s.sector.toLowerCase().includes("electric") || s.name.toLowerCase().includes("tesla")).length },
-    { id: "etf", label: "ESG ETFs", icon: BarChart3, count: stocks.filter(s => s.sector.toLowerCase().includes("etf")).length }
+    {
+      id: "solar",
+      label: "Solar Energy",
+      icon: Sun,
+      count: stocks.filter((s) => s.sector.toLowerCase().includes("solar"))
+        .length,
+    },
+    {
+      id: "wind",
+      label: "Wind Power",
+      icon: Wind,
+      count: stocks.filter((s) => s.sector.toLowerCase().includes("wind"))
+        .length,
+    },
+    {
+      id: "electric",
+      label: "Electric Vehicles",
+      icon: Zap,
+      count: stocks.filter(
+        (s) =>
+          s.sector.toLowerCase().includes("electric") ||
+          s.name.toLowerCase().includes("tesla"),
+      ).length,
+    },
+    {
+      id: "etf",
+      label: "ESG ETFs",
+      icon: BarChart3,
+      count: stocks.filter((s) => s.sector.toLowerCase().includes("etf"))
+        .length,
+    },
   ];
 
   if (loading) {
@@ -127,8 +168,12 @@ export default function Invest() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-green-50 dark:from-neutral-900 dark:to-green-900">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <h2 className="text-xl font-semibold text-neutral-700 dark:text-neutral-300">Loading Market Data...</h2>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">Fetching real-time ESG investment opportunities</p>
+          <h2 className="text-xl font-semibold text-neutral-700 dark:text-neutral-300">
+            Loading Market Data...
+          </h2>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-2">
+            Fetching real-time ESG investment opportunities
+          </p>
         </div>
       </div>
     );
@@ -141,14 +186,17 @@ export default function Invest() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-6">
-              <Link to="/" className="flex items-center space-x-2 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300">
+              <Link
+                to="/"
+                className="flex items-center space-x-2 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300"
+              >
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-medium">Back to Dashboard</span>
               </Link>
               <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-600"></div>
               <Logo size="md" />
             </div>
-            
+
             <div className="flex items-center space-x-4">
               <ThemeSwitcher />
               <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-600"></div>
@@ -167,11 +215,15 @@ export default function Invest() {
                 ESG Investment Marketplace
               </h1>
               <p className="text-neutral-600 dark:text-neutral-400">
-                Discover and invest in sustainable companies making a positive impact
+                Discover and invest in sustainable companies making a positive
+                impact
               </p>
             </div>
             <div className="flex items-center space-x-3">
-              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 px-3 py-1">
+              <Badge
+                variant="outline"
+                className="bg-green-50 text-green-700 border-green-200 px-3 py-1"
+              >
                 <Activity className="w-4 h-4 mr-2" />
                 Live Market Data
               </Badge>
@@ -187,9 +239,9 @@ export default function Invest() {
             <div className="flex-1">
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400" />
-                <input 
-                  type="text" 
-                  placeholder="Search ESG stocks, companies, or sectors..." 
+                <input
+                  type="text"
+                  placeholder="Search ESG stocks, companies, or sectors..."
                   value={searchQuery}
                   onChange={(e) => handleSearch(e.target.value)}
                   className="pl-10 pr-4 py-3 w-full rounded-lg border border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-800 focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm transition-all duration-200"
@@ -205,7 +257,9 @@ export default function Invest() {
             {categories.map((category) => (
               <Button
                 key={category.id}
-                variant={selectedCategory === category.id ? "default" : "outline"}
+                variant={
+                  selectedCategory === category.id ? "default" : "outline"
+                }
                 onClick={() => setSelectedCategory(category.id)}
                 className="flex items-center space-x-2"
               >
@@ -225,9 +279,15 @@ export default function Invest() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total ESG Stocks</p>
-                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">{stocks.length}</p>
-                  <p className="text-sm text-green-600 font-medium mt-1">Available for investment</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Total ESG Stocks
+                  </p>
+                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
+                    {stocks.length}
+                  </p>
+                  <p className="text-sm text-green-600 font-medium mt-1">
+                    Available for investment
+                  </p>
                 </div>
                 <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
                   <Globe className="w-6 h-6 text-green-600" />
@@ -240,11 +300,18 @@ export default function Invest() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Avg ESG Score</p>
-                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
-                    {Math.round(stocks.reduce((acc, stock) => acc + stock.esgScore, 0) / stocks.length)}
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Avg ESG Score
                   </p>
-                  <p className="text-sm text-emerald-600 font-medium mt-1">Excellent rating</p>
+                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
+                    {Math.round(
+                      stocks.reduce((acc, stock) => acc + stock.esgScore, 0) /
+                        stocks.length,
+                    )}
+                  </p>
+                  <p className="text-sm text-emerald-600 font-medium mt-1">
+                    Excellent rating
+                  </p>
                 </div>
                 <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center">
                   <Leaf className="w-6 h-6 text-emerald-600" />
@@ -257,11 +324,15 @@ export default function Invest() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Top Gainers</p>
-                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
-                    {filteredStocks.filter(s => s.changePercent > 0).length}
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Top Gainers
                   </p>
-                  <p className="text-sm text-green-600 font-medium mt-1">Stocks up today</p>
+                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
+                    {filteredStocks.filter((s) => s.changePercent > 0).length}
+                  </p>
+                  <p className="text-sm text-green-600 font-medium mt-1">
+                    Stocks up today
+                  </p>
                 </div>
                 <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
                   <TrendingUp className="w-6 h-6 text-green-600" />
@@ -274,9 +345,15 @@ export default function Invest() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Watchlist</p>
-                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">{watchlist.size}</p>
-                  <p className="text-sm text-blue-600 font-medium mt-1">Stocks tracked</p>
+                  <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                    Watchlist
+                  </p>
+                  <p className="text-2xl font-bold text-neutral-900 dark:text-white">
+                    {watchlist.size}
+                  </p>
+                  <p className="text-sm text-blue-600 font-medium mt-1">
+                    Stocks tracked
+                  </p>
                 </div>
                 <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
                   <Star className="w-6 h-6 text-blue-600" />
@@ -290,9 +367,14 @@ export default function Invest() {
         <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
           <CardHeader className="px-6 py-4 border-b border-neutral-100 dark:border-neutral-700">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg font-semibold">ESG Investment Opportunities</CardTitle>
+              <CardTitle className="text-lg font-semibold">
+                ESG Investment Opportunities
+              </CardTitle>
               <div className="flex items-center space-x-2">
-                <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                <Badge
+                  variant="outline"
+                  className="text-xs bg-green-50 text-green-700 border-green-200"
+                >
                   Real-time prices
                 </Badge>
               </div>
@@ -325,7 +407,10 @@ export default function Invest() {
                 </thead>
                 <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700">
                   {filteredStocks.map((stock) => (
-                    <tr key={stock.symbol} className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors">
+                    <tr
+                      key={stock.symbol}
+                      className="hover:bg-neutral-50 dark:hover:bg-neutral-700/50 transition-colors"
+                    >
                       <td className="px-6 py-4">
                         <div className="flex items-center space-x-3">
                           <div className="w-10 h-10 bg-gradient-green rounded-lg flex items-center justify-center">
@@ -354,7 +439,9 @@ export default function Invest() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className={`flex items-center ${stock.changePercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <div
+                          className={`flex items-center ${stock.changePercent >= 0 ? "text-green-600" : "text-red-600"}`}
+                        >
                           {stock.changePercent >= 0 ? (
                             <ArrowUpRight className="w-4 h-4 mr-1" />
                           ) : (
@@ -362,10 +449,12 @@ export default function Invest() {
                           )}
                           <div>
                             <p className="font-medium text-sm">
-                              {stock.changePercent >= 0 ? '+' : ''}{stock.changePercent.toFixed(2)}%
+                              {stock.changePercent >= 0 ? "+" : ""}
+                              {stock.changePercent.toFixed(2)}%
                             </p>
                             <p className="text-xs">
-                              {stock.change >= 0 ? '+' : ''}${stock.change.toFixed(2)}
+                              {stock.change >= 0 ? "+" : ""}$
+                              {stock.change.toFixed(2)}
                             </p>
                           </div>
                         </div>
@@ -375,12 +464,14 @@ export default function Invest() {
                           <div className="flex-1">
                             <Progress value={stock.esgScore} className="h-2" />
                           </div>
-                          <Badge 
-                            variant="outline" 
+                          <Badge
+                            variant="outline"
                             className={`text-xs ${
-                              stock.esgScore >= 90 ? 'bg-green-50 text-green-700 border-green-200' :
-                              stock.esgScore >= 80 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                              'bg-yellow-50 text-yellow-700 border-yellow-200'
+                              stock.esgScore >= 90
+                                ? "bg-green-50 text-green-700 border-green-200"
+                                : stock.esgScore >= 80
+                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                  : "bg-yellow-50 text-yellow-700 border-yellow-200"
                             }`}
                           >
                             {stock.esgScore}
@@ -395,13 +486,21 @@ export default function Invest() {
                       <td className="px-6 py-4">
                         <div className="flex items-center space-x-2">
                           <Button
-                            variant={watchlist.has(stock.symbol) ? "default" : "ghost"}
+                            variant={
+                              watchlist.has(stock.symbol) ? "default" : "ghost"
+                            }
                             size="sm"
                             onClick={() => toggleWatchlist(stock.symbol)}
                           >
-                            <Heart className={`w-4 h-4 ${watchlist.has(stock.symbol) ? 'fill-current' : ''}`} />
+                            <Heart
+                              className={`w-4 h-4 ${watchlist.has(stock.symbol) ? "fill-current" : ""}`}
+                            />
                           </Button>
-                          <Button variant="outline" size="sm" onClick={() => setSelectedStock(stock)}>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setSelectedStock(stock)}
+                          >
                             <Info className="w-4 h-4 mr-1" />
                             Details
                           </Button>
@@ -429,8 +528,9 @@ export default function Invest() {
                     Ready to Make an Impact?
                   </h3>
                   <p className="text-neutral-600 dark:text-neutral-300 mb-4">
-                    Start your sustainable investment journey with our top-rated ESG stocks. 
-                    Every dollar invested helps build a greener future.
+                    Start your sustainable investment journey with our top-rated
+                    ESG stocks. Every dollar invested helps build a greener
+                    future.
                   </p>
                   <div className="flex space-x-3">
                     <Button variant="gradient" size="lg">
@@ -453,29 +553,43 @@ export default function Invest() {
 
           <Card className="border-0 bg-white dark:bg-neutral-800 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg font-semibold">Investment Tips</CardTitle>
+              <CardTitle className="text-lg font-semibold">
+                Investment Tips
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex space-x-3">
                   <div className="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
                   <div>
-                    <p className="text-sm font-medium text-neutral-900 dark:text-white">Diversify your ESG portfolio</p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Spread investments across different green sectors</p>
+                    <p className="text-sm font-medium text-neutral-900 dark:text-white">
+                      Diversify your ESG portfolio
+                    </p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Spread investments across different green sectors
+                    </p>
                   </div>
                 </div>
                 <div className="flex space-x-3">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
                   <div>
-                    <p className="text-sm font-medium text-neutral-900 dark:text-white">Check ESG scores regularly</p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Ensure companies maintain sustainability standards</p>
+                    <p className="text-sm font-medium text-neutral-900 dark:text-white">
+                      Check ESG scores regularly
+                    </p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Ensure companies maintain sustainability standards
+                    </p>
                   </div>
                 </div>
                 <div className="flex space-x-3">
                   <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
                   <div>
-                    <p className="text-sm font-medium text-neutral-900 dark:text-white">Long-term perspective</p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Sustainable investing works best over time</p>
+                    <p className="text-sm font-medium text-neutral-900 dark:text-white">
+                      Long-term perspective
+                    </p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Sustainable investing works best over time
+                    </p>
                   </div>
                 </div>
               </div>

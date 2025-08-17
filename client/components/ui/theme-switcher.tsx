@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -26,9 +26,12 @@ export function ThemeSwitcher() {
 
   const applyTheme = (newTheme: Theme) => {
     const root = window.document.documentElement;
-    
+
     if (newTheme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
       root.classList.toggle("dark", systemTheme === "dark");
     } else {
       root.classList.toggle("dark", newTheme === "dark");
@@ -73,7 +76,7 @@ export function ThemeSwitcher() {
             onClick={() => changeTheme(themeOption.value)}
             className={cn(
               "flex items-center justify-between cursor-pointer",
-              theme === themeOption.value && "bg-green-50 dark:bg-green-900/20"
+              theme === themeOption.value && "bg-green-50 dark:bg-green-900/20",
             )}
           >
             <div className="flex items-center space-x-2">
