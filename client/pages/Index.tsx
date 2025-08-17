@@ -534,18 +534,22 @@ export default function Index() {
                 <CardTitle className="text-lg font-semibold">Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="p-6">
-                <div className="space-y-2">
-                  <Button className="w-full justify-start bg-green-600 hover:bg-green-700">
+                <div className="space-y-3">
+                  <Button variant="gradient" size="lg" className="w-full justify-start">
                     <Plus className="w-4 h-4 mr-2" />
                     Invest in Green Assets
                   </Button>
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button variant="outline" className="w-full justify-start hover:bg-green-50 dark:hover:bg-green-900/20">
                     <BarChart3 className="w-4 h-4 mr-2" />
                     View Analytics
                   </Button>
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button variant="secondary" className="w-full justify-start">
                     <Download className="w-4 h-4 mr-2" />
                     Download Report
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-900/20">
+                    <Target className="w-4 h-4 mr-2" />
+                    Set Impact Goals
                   </Button>
                 </div>
               </CardContent>
