@@ -6,15 +6,17 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "@/components/ui/logo";
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  Leaf, 
-  Award, 
-  Target, 
-  BarChart3, 
-  PieChart, 
-  Globe, 
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import { UserProfile } from "@/components/ui/user-profile";
+import {
+  TrendingUp,
+  TrendingDown,
+  Leaf,
+  Award,
+  Target,
+  BarChart3,
+  PieChart,
+  Globe,
   Droplets,
   Wind,
   Sun,
@@ -33,7 +35,9 @@ import {
   ArrowDownRight,
   Filter,
   Download,
-  Plus
+  Plus,
+  RefreshCw,
+  TrendingDown as Trending
 } from "lucide-react";
 
 // Mock data for the dashboard
